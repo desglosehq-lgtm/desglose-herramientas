@@ -4,6 +4,10 @@
 <meta name="theme-color" content="#05080d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="DESGLOSE">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>DESGLOSE · Herramientas de consulta</title>
 <style>
 :root{--tab:70px;--bg:#05080d;--card:#101824;--line:#33445c;--tx:#fff;--mu:#c3d0e0;--or:#ff9a2e;--am:#ffd21f;--cy:#7fe3ff}
@@ -292,4 +296,5 @@ addEventListener('hashchange', () => ver(location.hash.slice(1)));
 document.body.classList.add('una');
 ver(location.hash.slice(1));
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body></html>
