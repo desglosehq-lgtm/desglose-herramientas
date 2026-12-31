@@ -1,3 +1,26 @@
-// Usuarios en orden de llegada. Las dos páginas leen esta misma lista.
-window.NOMBRES = [
-];
+// Camas ocupadas (posición -> usuario). Las dos páginas leen esta lista.
+const a=window.NOMBRES=[];
+a[0]='_aguscornejoo';
+a[1]='daniel3860318';
+a[2]='rubenlugolugo';
+a[3]='gomes27_11_10';
+a[4]='vegaale0';
+a[8]='diego40779';
+a[9]='just.omar_';
+a[10]='santino.2506';
+a[11]='gerardo.v4rel4';
+a[16]='galarza_naomii';
+a[17]='alelcgg';
+a[18]='diiegoo.ss_';
+a[24]='pratz_yg';
+a[88]='duranzx_';
+a[89]='void.null7091';
+a[90]='juan__carlos_monarca';
+a[91]='pablomazosb';
+a[96]='7jrodri';
+a[97]='leoponncee___7';
+a[112]='santii16.mn';
+a[113]='jmrh.15_s';
+a[144]='spiri.gomez';
+a[208]='oscar_wvalle_28_wm';
+a[5312]='jahir_goo';

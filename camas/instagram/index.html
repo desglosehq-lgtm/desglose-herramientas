@@ -86,7 +86,7 @@ footer{text-align:center;font-size:12px;color:#8fa3d4;padding:20px}
 <a class="seguir" href="https://www.instagram.com/desglosehq/">Sígueme en Instagram y aparta tu cama</a><p class="como"><b>Desde hoy, cada seguidor nuevo aparta su cama con su nombre.</b> ¿Ya me seguías? Comenta tu usuario en el video y entras en la primera actualización.<br><span>La lista se actualiza cada noche.</span></p>
 <section class="tablero"><div class="num"><span id="ocup"></span><small>camas ocupadas de 100,000</small></div><div class="barra"><i id="av"></i></div><div class="metas" id="metas"></div></section>
 <div class="buscar"><form id="f"><input id="q" placeholder="Escribe tu usuario" autocomplete="off" autocapitalize="off"><button>Buscar</button></form><div id="res">Busca tu usuario para ver tu camarote.</div></div>
-<div id="cuartos"></div>
+<div id="cuartos"></div><div id="lejos"></div>
 <button class="mas" id="mas">Ver más camarotes</button>
 <div class="capa" id="capa" hidden><button class="cerrar" id="cerrar" type="button">✕</button>
 <div class="cuarto2" id="puerta"><div class="dentro"><div class="rotulo" id="rotulo"></div><div class="litera"><i class="base"></i><i class="colch"></i><i class="almo"></i><i class="testa"></i><i class="manta"></i></div></div><div class="hoja"><b id="num"></b><u></u></div></div>
@@ -96,38 +96,41 @@ footer{text-align:center;font-size:12px;color:#8fa3d4;padding:20px}
 <script src="../nombres.js"></script>
 <script>
 const N=window.NOMBRES||[];
+const OCUPADAS=N.filter(Boolean).length;
 const TOTAL=100000,POR=8,CUARTOS=TOTAL/POR,TANDA=6,$=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
 const METAS=[[10000,'quemador','🔥 ¡SE ENCIENDE EL QUEMADOR!'],[20000,'helicóptero','🚁 ¡LLEGA EL HELICÓPTERO!'],[50000,'perforamos','🛢️ ¡EMPEZAMOS A PERFORAR!'],[100000,'abrimos el camarote 13','🚪 ¡SE ABRE EL CAMAROTE 13!']];
 const VIDEOS=['../a1.webp','../a2.webp','../a3.webp','../a4.webp'];
 function marca(n){setTimeout(()=>{const z=document.querySelector('.trece');if(z){z.classList.toggle('abierta',n>=100000);z.querySelector('h2 span').textContent=n>=100000?'abierto':'cerrado';}},0);$('ocup').textContent=fmt(n);$('av').style.width=(n?Math.max(1.5,n/TOTAL*100):0)+'%';
  $('metas').innerHTML=METAS.map(([m,t],i)=>`<div class="meta${n>=m?' si':''}" data-i="${i}"><b>${fmt(m)}</b>${t}</div>`).join('');}
 function ver(i){const v=$('v'),c=$('cartel');c.classList.remove('ver');document.querySelector('h1').style.opacity=i<0?1:0;
- if(i<0){v.hidden=true;marca(N.length);return;}
+ if(i<0){v.hidden=true;marca(OCUPADAS);return;}
  marca(METAS[i][0]);v.hidden=false;v.src=VIDEOS[i];c.textContent=METAS[i][2];setTimeout(()=>c.classList.add('ver'),600);
 }
-marca(N.length);
+marca(OCUPADAS);
 $('metas').onclick=e=>{const m=e.target.closest('.meta');if(m&&m.classList.contains('si'))ver(+m.dataset.i);};
-const logro=METAS.filter(m=>N.length>=m[0]).length-1;if(logro>=0)ver(logro);
+const logro=METAS.filter(m=>OCUPADAS>=m[0]).length-1;if(logro>=0)ver(logro);
 const C=['#2f9e86','#7a5bd0','#d9632b','#2f6fd0','#c9417a','#5a9e2f'],P=['#3a2416','#14100e','#6a3a1a'];
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function cama(i){const n=N[i];if(!n)return `<div class="cama libre" id="c${i}"><div class="col"></div><div class="alm"></div><div class="placa">disponible</div></div>`;
  return `<div class="cama" id="c${i}" style="--c:${C[i%6]};--pelo:${P[i%3]};--d:-${(i*0.7)%3.2}s"><div class="col"></div><div class="alm"></div><div class="cab"></div><div class="cob"></div><span class="z">z</span><div class="placa">${esc(n)}</div></div>`;}
 let hechos=0;
+const ZONA={2:' · cocina',3:' · helipuerto',4:' · baño',12:' · junto al 13'};
 function cuarto(k){const num=k+1;let h='';if(num===13)return `<section class="cuarto trece"><h2>Camarote 13 <span>cerrado</span></h2><div class="puerta"><div class="ojo"><div class="mano">✋</div></div><div class="tranca"></div><div class="n13">13</div></div><p>Ya estaba cerrado cuando llegamos… y tiene gente adentro.</p></section>`;
- const real=num>13?k-1:k;for(let j=0;j<POR;j++)h+=cama(real*POR+j);const libres=N.slice(real*POR,real*POR+POR).length;
- return `<section class="cuarto"><h2>Camarote ${fmt(num)} <span>${libres} de ${POR}</span></h2><div class="camas">${h}</div></section>`;}
-function pinta(hasta){let h='';for(;hechos<Math.min(hasta,CUARTOS);hechos++)h+=cuarto(hechos);$('cuartos').insertAdjacentHTML('beforeend',h);}
-$('mas').onclick=()=>pinta(hechos+TANDA);pinta(14);
+ const real=num>13?k-1:k;for(let j=0;j<POR;j++)h+=cama(real*POR+j);const libres=N.slice(real*POR,real*POR+POR).filter(Boolean).length;
+ return `<section class="cuarto" data-k="${k}"><h2>Camarote ${fmt(num)}${ZONA[num]||''} <span>${libres} de ${POR}</span></h2><div class="camas">${h}</div></section>`;}
+function pinta(hasta){let h='';for(;hechos<Math.min(hasta,CUARTOS);hechos++){document.querySelector(`#lejos [data-k="${hechos}"]`)?.remove();h+=cuarto(hechos);}$('cuartos').insertAdjacentHTML('beforeend',h);}
+function lejanos(){const ks=new Set();N.forEach((n,i)=>{if(!n)return;const r=Math.floor(i/POR),k=r<12?r:r+1;if(k>=hechos)ks.add(k);});$('lejos').innerHTML=[...ks].sort((a,b)=>a-b).map(cuarto).join('');}
+$('mas').onclick=()=>pinta(hechos+TANDA);pinta(14);lejanos();
 $('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim().replace(/^@/,'').toLowerCase();if(!q){$('res').textContent='Escribe tu usuario primero.';$('q').focus();return;}
- let i=N.findIndex(n=>n.toLowerCase()===q);if(i<0)i=N.findIndex(n=>n.toLowerCase().includes(q));
+ let i=N.findIndex(n=>n&&n.toLowerCase()===q);if(i<0)i=N.findIndex(n=>n&&n.toLowerCase().includes(q));
  if(i<0){$('res').textContent='Todavía no apareces. Si ya me seguías, comenta tu usuario en el video. Si eres nuevo, apareces en la siguiente actualización.';return;}
- const k=Math.floor(i/POR),num=k<12?k+1:k+2;pinta(num+1);document.querySelectorAll('.tuya').forEach(x=>x.classList.remove('tuya'));
+ const k=Math.floor(i/POR),num=k<12?k+1:k+2;document.querySelector('.buscar').classList.remove('quita');document.querySelectorAll('.tuya').forEach(x=>x.classList.remove('tuya'));
  const el=$('c'+i);el.classList.add('tuya');el.scrollIntoView({behavior:'smooth',block:'center'});$('res').textContent=`${N[i]}: camarote ${num}, cama ${i%POR+1}`;$('q').blur();
  const b=document.createElement('button');b.type='button';b.textContent='🚪 Entrar a mi camarote';b.onclick=()=>entrar(N[i],num,i%POR+1);$('res').appendChild(b);};
 const vivo=new Image();const hora=new Date().getHours(),noche=hora>=19||hora<7;vivo.className='vivo';vivo.alt='';
 vivo.onload=()=>document.querySelector('.hero>img:not(.vivo):not(#v)').after(vivo);vivo.src=noche?'../noche.webp':'../dia.webp';
 let mio=null,archivo=null;
-const puerta13=document.querySelector('.trece');if(puerta13)new IntersectionObserver(([e])=>document.querySelector('.buscar').classList.toggle('quita',e.isIntersecting&&document.activeElement!==$('q')),{rootMargin:'0px 0px -55% 0px'}).observe(puerta13);
+const puerta13=document.querySelector('.trece');if(puerta13)new IntersectionObserver(([e])=>document.querySelector('.buscar').classList.toggle('quita',e.isIntersecting&&document.activeElement!==$('q')&&!$('res').querySelector('button')),{rootMargin:'0px 0px -55% 0px'}).observe(puerta13);
 function entrar(n,cuarto,cam){mio={n,cuarto,cam};archivo=null;$('rotulo').textContent=n;$('num').textContent=cuarto;$('donde').textContent=`Camarote ${cuarto} · cama ${cam}`;
  $('tarjeta').hidden=true;$('puerta').hidden=false;$('compartir').textContent='Crear mi tarjeta';$('capa').hidden=false;document.body.style.overflow='hidden';
  $('puerta').classList.remove('abierto');setTimeout(()=>$('puerta').classList.add('abierto'),120);}
