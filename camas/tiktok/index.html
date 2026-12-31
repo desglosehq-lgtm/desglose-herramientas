@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Miles de camas · d. DESGLOSE</title>
+<style>
+:root{--noche:#060d22;--acero:#1b2a4a;--ambar:#ffc04a;--naranja:#ff9a2e;--rojo:#e0252f;--verde:#35d07f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(#060d22,#0b1838 40%,#062033);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding-bottom:60px}
+.hero #v,.hero .fin{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b1440}
+.hero .fin{z-index:0}
+.hero #v[hidden]{display:none}.hero #v{z-index:1}.cartel{position:absolute;z-index:2;left:12px;right:12px;bottom:46px;background:var(--rojo);border:3px solid #fff;border-radius:14px;text-align:center;font-weight:900;font-size:19px;padding:10px;opacity:0;transform:translateY(14px);transition:.35s}.cartel.ver{opacity:1;transform:none}
+.probar{margin:14px;background:#101d3d;border:2px dashed var(--ambar);border-radius:18px;padding:12px}.probar p{font-size:13px;font-weight:800;color:var(--ambar);text-align:center;margin-bottom:8px}
+.probar div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.probar button{height:48px;font-size:13px;padding:0 6px}.probar button.on{background:var(--verde)}
+.meta{cursor:pointer}
+.hero .vivo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.barco{position:absolute;z-index:1;bottom:17%;left:0;width:74px;animation:barco 22s linear infinite;pointer-events:none}
+.barco svg{display:block;width:100%;animation:mece 2.6s ease-in-out infinite}
+@keyframes barco{from{transform:translateX(-90px)}to{transform:translateX(540px)}}
+@keyframes mece{50%{transform:translateY(3px) rotate(2deg)}}
+.cartel.ver~.barco{display:none}
+#res button{display:block;width:100%;margin-top:8px;height:48px;background:var(--verde)}
+.capa{position:fixed;inset:0;z-index:20;background:#030714;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;overflow:auto}.capa[hidden]{display:none}
+.cerrar{position:absolute;top:14px;right:14px;width:44px;height:44px;padding:0;background:#1b2a4a;color:#fff;z-index:3}
+.cuarto2[hidden],#tarjeta[hidden]{display:none}.cuarto2{position:relative;width:min(86vw,340px);height:340px;flex:none;border-radius:16px;overflow:hidden;perspective:900px;background:#0a1330}
+.dentro{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#ffd99a,#b97f4c 30%,#2a2036 78%);transform:scale(.6);opacity:.2;transition:transform 1.6s .9s ease-out,opacity .8s .9s}
+.abierto .dentro{transform:scale(1);opacity:1}
+.litera{position:absolute;left:8%;right:8%;bottom:14%;height:150px}
+.litera i{position:absolute;display:block}
+.base{left:0;right:0;bottom:0;height:26px;background:linear-gradient(#cfd8ea,#77849f);border-radius:8px}
+.colch{left:6px;right:6px;bottom:26px;height:30px;background:linear-gradient(#fff,#bfc8de);border-radius:12px}
+.almo{left:18px;bottom:52px;width:76px;height:30px;background:#fff;border-radius:16px}
+.testa{left:34px;bottom:62px;width:56px;height:56px;border-radius:50%;background:#e8b48c}.testa:before{content:"";position:absolute;inset:-5px -3px 28px;border-radius:30px 30px 10px 10px;background:#3a2416}.testa:after{content:"";position:absolute;left:15px;top:34px;width:9px;height:3px;background:#4a2a1a;box-shadow:20px 0 #4a2a1a}
+.manta{left:84px;right:12px;bottom:46px;height:58px;border-radius:34px 20px 6px 6px;background:var(--naranja);box-shadow:inset 0 8px 12px rgba(255,255,255,.35);transform-origin:bottom;animation:resp 3.2s ease-in-out infinite}
+.rotulo{position:absolute;left:10%;right:10%;top:16px;background:#f4dc7a;color:#141a2e;border-radius:10px;font-weight:900;font-size:22px;text-align:center;padding:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:0;transform:scale(.4);transition:.5s 2.2s cubic-bezier(.3,1.7,.5,1)}
+.abierto .rotulo{opacity:1;transform:none}
+.hoja{position:absolute;inset:0;background:linear-gradient(90deg,#24385f,#3a5688 50%,#1d2e50);border:6px solid #101b36;border-radius:16px;transform-origin:left;transition:transform 1.3s .5s cubic-bezier(.5,0,.3,1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.hoja b{background:#fff;color:#111;border-radius:8px;font-size:34px;padding:4px 18px}.hoja u{width:96px;height:96px;border-radius:50%;border:9px solid #c9d3e8;background:#ffd99a;text-decoration:none}
+.abierto .hoja{transform:rotateY(-104deg)}
+.capa h3{text-align:center;font-size:18px}
+.accion{height:54px;width:min(86vw,340px);flex:none}
+#tarjeta{width:min(64vw,270px);border-radius:14px;box-shadow:0 10px 30px #000}
+.seguir{display:block;margin:14px 14px 6px;padding:15px;border-radius:14px;background:var(--naranja);color:#111;font-weight:900;font-size:17px;text-align:center;text-decoration:none}.como{margin:0 18px 14px;text-align:center;font-size:13px;color:#b9c8ee}
+.aviso{background:var(--ambar);color:#111;text-align:center;font-weight:800;font-size:13px;padding:8px}
+.hero{position:relative}.hero img{width:100%;display:block}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,13,34,.75),rgba(6,13,34,0) 35%,rgba(6,13,34,0) 70%,#081433)}
+h1{position:absolute;z-index:1;top:16px;left:0;right:0;text-align:center;font-size:clamp(34px,11vw,56px);font-weight:900;line-height:.95;text-shadow:0 3px 12px #000}
+h1 span{display:block;color:var(--naranja)}
+.tablero{margin:0 14px;position:relative;z-index:2;background:#101d3d;border:2px solid #34508a;border-radius:20px;padding:16px;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.num{font-size:38px;font-weight:900;color:var(--ambar);text-align:center}.num small{display:block;color:#b9c8ee;font-size:14px;font-weight:600}
+.barra{height:14px;border-radius:9px;background:#07102a;margin:12px 0;overflow:hidden}.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--verde),var(--ambar))}
+.metas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.meta{background:#0a1532;border-radius:10px;padding:8px 2px;text-align:center;font-size:11px;color:#8fa3d4}.meta b{display:block;font-size:14px;color:#fff}.meta.si{outline:2px solid var(--verde)}
+.buscar{position:sticky;top:0;z-index:5;padding:14px;background:rgba(6,13,34,.94)}
+.buscar form{display:flex;gap:8px}
+input{flex:1;min-width:0;font-size:17px;padding:13px 14px;border-radius:14px;border:2px solid #34508a;background:#0d1a3a;color:#fff}
+button{font-size:16px;font-weight:800;border:0;border-radius:14px;padding:0 16px;background:var(--naranja);color:#111;cursor:pointer}
+#res{font-size:14px;color:#b9c8ee;min-height:18px;margin-top:6px}
+.cuarto{margin:14px;border-radius:18px;background:repeating-linear-gradient(90deg,#1b2a4a 0 34px,#203256 34px 36px);border:3px solid #3a548c;box-shadow:inset 0 14px 28px rgba(0,0,0,.45),0 10px 20px rgba(0,0,0,.4);overflow:hidden}
+.cuarto h2{font-size:15px;background:#0a1532;padding:9px 14px;display:flex;justify-content:space-between;border-bottom:3px solid var(--ambar)}.cuarto h2 span{color:#8fa3d4;font-weight:600}
+.camas{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.cama{position:relative;height:104px;border-radius:10px;background:radial-gradient(circle at 18% 12%,#ffd99a 0,#c98f55 22%,#3b2a3a 75%);border:3px solid #cfd8ea;overflow:hidden}
+.col{position:absolute;left:6px;right:6px;bottom:24px;height:20px;background:linear-gradient(#fff,#c3cbe0);border-radius:8px}
+.alm{position:absolute;left:12px;bottom:40px;width:34px;height:16px;background:#fff;border-radius:9px}
+.cab{position:absolute;left:20px;bottom:44px;width:30px;height:30px;border-radius:50%;background:#e8b48c}.cab:before{content:"";position:absolute;inset:-3px -2px 14px;border-radius:18px 18px 6px 6px;background:var(--pelo)}
+.cab:after{content:"";position:absolute;left:8px;top:18px;width:5px;height:2px;background:#4a2a1a;box-shadow:11px 0 #4a2a1a}
+.cob{position:absolute;left:46px;right:8px;bottom:36px;height:30px;border-radius:18px 12px 4px 4px;background:var(--c);box-shadow:inset 0 5px 8px rgba(255,255,255,.3);transform-origin:bottom;animation:resp 3.2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes resp{50%{transform:scaleY(1.14)}}
+.z{position:absolute;left:52px;top:14px;font-weight:900;opacity:0;animation:z 3.2s linear infinite;animation-delay:var(--d)}
+@keyframes z{20%{opacity:.9}100%{opacity:0;transform:translate(22px,-18px) scale(1.5)}}
+.placa{position:absolute;left:5px;right:5px;bottom:3px;background:#f4dc7a;color:#141a2e;border-radius:6px;font-size:12px;font-weight:800;text-align:center;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.libre{background:#141f3c}.libre .placa{background:#2b3d66;color:#9fb3e6}
+.cama.tuya{outline:4px solid var(--verde);outline-offset:2px;animation:pulso 1s ease-in-out 5}
+@keyframes pulso{50%{outline-color:#fff}}
+.trece{border-color:var(--rojo)}.trece h2{border-color:var(--rojo)}
+.puerta{height:250px;margin:16px auto;width:200px;border-radius:90px 90px 8px 8px;background:linear-gradient(90deg,#6d0f16,#c4202b 45%,#7a1119);border:6px solid #3a070b;position:relative;box-shadow:0 0 34px rgba(224,37,47,.55)}
+.ojo{position:absolute;left:44px;top:36px;width:100px;height:100px;border-radius:50%;border:9px solid #c9d3e8;background:radial-gradient(circle,#ff5a4a,#3a0508 70%);overflow:hidden}
+.mano{position:absolute;left:24px;top:26px;font-size:44px;filter:brightness(0);animation:mano 6s ease-in-out infinite}
+@keyframes mano{0%,55%,100%{transform:translateY(80px)}65%,85%{transform:translateY(0)}68%,74%,80%{transform:translate(3px,2px) scale(1.12)}}
+.tranca{position:absolute;left:-14px;right:-14px;top:168px;height:14px;background:linear-gradient(#eef2fa,#8793ab);border-radius:7px}
+.n13{position:absolute;left:62px;bottom:14px;width:64px;background:#fff;color:#111;border-radius:6px;text-align:center;font-size:30px;font-weight:900}
+.trece p{text-align:center;padding:0 16px 16px;color:#ffb7bb;font-weight:700}
+.mas{display:block;margin:20px auto;height:52px;padding:0 26px}
+footer{text-align:center;font-size:12px;color:#8fa3d4;padding:20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main>
+<div class="hero"><h1>MILES DE<span>CAMAS</span></h1><img alt="Plataforma en el mar" src="../hero.jpg"><img id="v" alt="" hidden><div class="cartel" id="cartel"></div><div class="barco"><svg viewBox="0 0 120 56"><path d="M4 34h112l-14 18H20z" fill="#b8262f"/><path d="M4 34h112l-3 4H8z" fill="#fff"/><path d="M62 14h36v20H62z" fill="#eef2fa"/><path d="M68 20h8v7h-8zM82 20h8v7h-8z" fill="#ffd36a"/><path d="M76 4h5v10h-5z" fill="#1b2a4a"/><path d="M18 26h34v8H18z" fill="#ff9a2e"/></svg></div></div>
+<a class="seguir" href="https://www.tiktok.com/@desglose.hq">Sígueme en TikTok y aparta tu cama</a><p class="como">Las camas se llenan en cada actualización, con el usuario de quien me sigue.</p>
+<section class="tablero"><div class="num"><span id="ocup"></span><small>camas ocupadas de 100,000</small></div><div class="barra"><i id="av"></i></div><div class="metas" id="metas"></div></section>
+<div class="buscar"><form id="f"><input id="q" placeholder="Escribe tu usuario" autocomplete="off" autocapitalize="off"><button>Buscar</button></form><div id="res">Busca tu usuario para ver tu camarote.</div></div>
+<div id="cuartos"></div>
+<button class="mas" id="mas">Ver más camarotes</button>
+<div class="capa" id="capa" hidden><button class="cerrar" id="cerrar" type="button">✕</button>
+<div class="cuarto2" id="puerta"><div class="dentro"><div class="rotulo" id="rotulo"></div><div class="litera"><i class="base"></i><i class="colch"></i><i class="almo"></i><i class="testa"></i><i class="manta"></i></div></div><div class="hoja"><b id="num"></b><u></u></div></div>
+<h3 id="donde"></h3><img id="tarjeta" alt="Tu tarjeta" hidden><button class="accion" id="compartir" type="button">Crear mi tarjeta</button></div>
+<footer><b>d. DESGLOSE</b><br>Historia de ficción. ¿Quieres que quitemos tu nombre? Mándanos mensaje.</footer>
+</main>
+<script src="../nombres.js"></script>
+<script>
+const N=window.NOMBRES||[];
+const TOTAL=100000,POR=8,CUARTOS=TOTAL/POR,TANDA=6,$=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+const METAS=[[10000,'quemador','🔥 ¡SE ENCIENDE EL QUEMADOR!'],[20000,'helicóptero','🚁 ¡LLEGA EL HELICÓPTERO!'],[50000,'perforamos','🛢️ ¡EMPEZAMOS A PERFORAR!'],[100000,'llena','🎆 ¡PLATAFORMA LLENA!']];
+const VIDEOS=['../a1.webp','../a2.webp','../a3.webp','../a4.webp'];
+function marca(n){$('ocup').textContent=fmt(n);$('av').style.width=(n?Math.max(1.5,n/TOTAL*100):0)+'%';
+ $('metas').innerHTML=METAS.map(([m,t],i)=>`<div class="meta${n>=m?' si':''}" data-i="${i}"><b>${fmt(m)}</b>${t}</div>`).join('');}
+function ver(i){const v=$('v'),c=$('cartel');c.classList.remove('ver');document.querySelector('h1').style.opacity=i<0?1:0;
+ if(i<0){v.hidden=true;marca(N.length);return;}
+ marca(METAS[i][0]);v.hidden=false;v.src=VIDEOS[i];c.textContent=METAS[i][2];setTimeout(()=>c.classList.add('ver'),600);
+}
+marca(N.length);
+$('metas').onclick=e=>{const m=e.target.closest('.meta');if(m&&m.classList.contains('si'))ver(+m.dataset.i);};
+const logro=METAS.filter(m=>N.length>=m[0]).length-1;if(logro>=0)ver(logro);
+const C=['#2f9e86','#7a5bd0','#d9632b','#2f6fd0','#c9417a','#5a9e2f'],P=['#3a2416','#14100e','#6a3a1a'];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function cama(i){const n=N[i];if(!n)return `<div class="cama libre" id="c${i}"><div class="col"></div><div class="alm"></div><div class="placa">disponible</div></div>`;
+ return `<div class="cama" id="c${i}" style="--c:${C[i%6]};--pelo:${P[i%3]};--d:-${(i*0.7)%3.2}s"><div class="col"></div><div class="alm"></div><div class="cab"></div><div class="cob"></div><span class="z">z</span><div class="placa">${esc(n)}</div></div>`;}
+let hechos=0;
+function cuarto(k){const num=k+1;let h='';if(num===13)return `<section class="cuarto trece"><h2>Camarote 13 <span>cerrado</span></h2><div class="puerta"><div class="ojo"><div class="mano">✋</div></div><div class="tranca"></div><div class="n13">13</div></div><p>Ya estaba cerrado cuando llegamos… y tiene gente adentro.</p></section>`;
+ const real=num>13?k-1:k;for(let j=0;j<POR;j++)h+=cama(real*POR+j);const libres=N.slice(real*POR,real*POR+POR).length;
+ return `<section class="cuarto"><h2>Camarote ${fmt(num)} <span>${libres} de ${POR}</span></h2><div class="camas">${h}</div></section>`;}
+function pinta(hasta){let h='';for(;hechos<Math.min(hasta,CUARTOS);hechos++)h+=cuarto(hechos);$('cuartos').insertAdjacentHTML('beforeend',h);}
+$('mas').onclick=()=>pinta(hechos+TANDA);pinta(14);
+$('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim().replace(/^@/,'').toLowerCase();if(!q)return;
+ let i=N.findIndex(n=>n.toLowerCase()===q);if(i<0)i=N.findIndex(n=>n.toLowerCase().includes(q));
+ if(i<0){$('res').textContent='Todavía no tienes cama. Sígueme y aparta la tuya.';return;}
+ const k=Math.floor(i/POR),num=k<12?k+1:k+2;pinta(num+1);document.querySelectorAll('.tuya').forEach(x=>x.classList.remove('tuya'));
+ const el=$('c'+i);el.classList.add('tuya');el.scrollIntoView({behavior:'smooth',block:'center'});$('res').textContent=`${N[i]}: camarote ${num}, cama ${i%POR+1}`;$('q').blur();
+ const b=document.createElement('button');b.type='button';b.textContent='🚪 Entrar a mi camarote';b.onclick=()=>entrar(N[i],num,i%POR+1);$('res').appendChild(b);};
+const vivo=new Image();const hora=new Date().getHours(),noche=hora>=19||hora<7;vivo.className='vivo';vivo.alt='';
+vivo.onload=()=>document.querySelector('.hero>img:not(.vivo):not(#v)').after(vivo);vivo.src=noche?'../noche.webp':'../dia.webp';
+let mio=null,archivo=null;
+function entrar(n,cuarto,cam){mio={n,cuarto,cam};archivo=null;$('rotulo').textContent=n;$('num').textContent=cuarto;$('donde').textContent=`Camarote ${cuarto} · cama ${cam}`;
+ $('tarjeta').hidden=true;$('puerta').hidden=false;$('compartir').textContent='Crear mi tarjeta';$('capa').hidden=false;document.body.style.overflow='hidden';
+ $('puerta').classList.remove('abierto');setTimeout(()=>$('puerta').classList.add('abierto'),120);}
+$('cerrar').onclick=()=>{$('capa').hidden=true;document.body.style.overflow='';};
+function tarjeta(){const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),f='-apple-system,BlinkMacSystemFont,Roboto,sans-serif';
+ const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#060d22');g.addColorStop(1,'#10254f');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ const h=document.querySelector('.hero>img:not(.vivo):not(#v)');x.drawImage(h,0,250,1080,1080*h.naturalHeight/h.naturalWidth);
+ const s=x.createLinearGradient(0,900,0,1500);s.addColorStop(0,'rgba(8,20,51,0)');s.addColorStop(.6,'#081433');x.fillStyle=s;x.fillRect(0,900,1080,900);
+ const a=x.createLinearGradient(0,0,0,620);a.addColorStop(0,'#060d22');a.addColorStop(.55,'rgba(6,13,34,.92)');a.addColorStop(1,'rgba(6,13,34,0)');x.fillStyle=a;x.fillRect(0,0,1080,620);
+ x.textAlign='center';const t=(txt,y,tam,col)=>{let z=tam;do{x.font=`900 ${z}px ${f}`;z-=4;}while(x.measureText(txt).width>960&&z>30);x.fillStyle=col;x.fillText(txt,540,y);};
+ t('YA TENGO MI CAMA',190,96,'#fff');t('EN LA PLATAFORMA',290,96,'#ff9a2e');
+ x.fillStyle='#f4dc7a';x.fillRect(90,1360,900,150);t(mio.n,1462,88,'#141a2e');
+ t(`Camarote ${mio.cuarto} · cama ${mio.cam}`,1600,64,'#fff');t('¿Y la tuya? Sígueme: @desglose.hq',1720,50,'#ffc04a');t('d. DESGLOSE',1840,44,'#8fa3d4');return c;}
+$('compartir').onclick=async()=>{
+ if(!archivo){try{const c=tarjeta();$('tarjeta').src=c.toDataURL('image/jpeg',.9);const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));archivo=new File([blob],'mi_cama.jpg',{type:'image/jpeg'});}catch(e){$('donde').textContent='No se pudo crear la tarjeta. Toma captura de tu cama.';return;}
+  $('puerta').hidden=true;$('tarjeta').hidden=false;$('compartir').textContent='Compartir';$('donde').textContent='Mantén presionada la imagen para guardarla';return;}
+ if(navigator.canShare&&navigator.canShare({files:[archivo]})){try{await navigator.share({files:[archivo]});}catch(e){}}
+ else{const a=document.createElement('a');a.href=$('tarjeta').src;a.download='mi_cama.jpg';a.click();}};
+</script></body></html>
