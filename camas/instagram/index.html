@@ -20,7 +20,7 @@ main{max-width:520px;margin:0 auto;padding-bottom:60px}
 #res button{display:block;width:100%;margin-top:8px;height:48px;background:var(--verde)}
 .capa{position:fixed;inset:0;z-index:20;background:#030714;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;overflow:auto}.capa[hidden]{display:none}
 .cerrar{position:absolute;top:14px;right:14px;width:44px;height:44px;padding:0;background:#1b2a4a;color:#fff;z-index:3}
-.cuarto2[hidden],#tarjeta[hidden]{display:none}.cuarto2{position:relative;width:min(86vw,340px);height:340px;flex:none;border-radius:16px;overflow:hidden;perspective:900px;background:#0a1330}
+.trece.abierta .puerta{background:radial-gradient(circle at 50% 45%,#000 40%,#3a0a12)}.trece.abierta .puerta>*{display:none}.trece.abierta p{display:none}.buscar{transition:transform .3s,opacity .3s}.buscar.quita{transform:translateY(-110%);opacity:0;pointer-events:none}.cuarto2[hidden],#tarjeta[hidden]{display:none}.cuarto2{position:relative;width:min(86vw,340px);height:340px;flex:none;border-radius:16px;overflow:hidden;perspective:900px;background:#0a1330}
 .dentro{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#ffd99a,#b97f4c 30%,#2a2036 78%);transform:scale(.6);opacity:.2;transition:transform 1.6s .9s ease-out,opacity .8s .9s}
 .abierto .dentro{transform:scale(1);opacity:1}
 .litera{position:absolute;left:8%;right:8%;bottom:14%;height:150px}
@@ -38,7 +38,7 @@ main{max-width:520px;margin:0 auto;padding-bottom:60px}
 .capa h3{text-align:center;font-size:18px}
 .accion{height:54px;width:min(86vw,340px);flex:none}
 #tarjeta{width:min(64vw,270px);border-radius:14px;box-shadow:0 10px 30px #000}
-.seguir{display:block;margin:14px 14px 6px;padding:15px;border-radius:14px;background:var(--naranja);color:#111;font-weight:900;font-size:17px;text-align:center;text-decoration:none}.como{margin:0 18px 14px;text-align:center;font-size:13px;color:#b9c8ee}
+.seguir{display:block;margin:14px 14px 6px;padding:15px;border-radius:14px;background:var(--naranja);color:#111;font-weight:900;font-size:17px;text-align:center;text-decoration:none}.como{margin:0 14px 14px;padding:12px;border-radius:14px;background:#101d3d;border:2px solid #34508a;text-align:center;font-size:14px;line-height:1.45;color:#dbe5ff}.como span{display:block;margin-top:6px;color:var(--ambar);font-weight:800}
 .aviso{background:var(--ambar);color:#111;text-align:center;font-weight:800;font-size:13px;padding:8px}
 .hero{position:relative}.hero img{width:100%;display:block}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,13,34,.75),rgba(6,13,34,0) 35%,rgba(6,13,34,0) 70%,#081433)}
@@ -83,7 +83,7 @@ footer{text-align:center;font-size:12px;color:#8fa3d4;padding:20px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><main>
 <div class="hero"><h1>MILES DE<span>CAMAS</span></h1><img alt="Plataforma en el mar" src="../hero.jpg"><img id="v" alt="" hidden><div class="cartel" id="cartel"></div><div class="barco"><svg viewBox="0 0 120 56"><path d="M4 34h112l-14 18H20z" fill="#b8262f"/><path d="M4 34h112l-3 4H8z" fill="#fff"/><path d="M62 14h36v20H62z" fill="#eef2fa"/><path d="M68 20h8v7h-8zM82 20h8v7h-8z" fill="#ffd36a"/><path d="M76 4h5v10h-5z" fill="#1b2a4a"/><path d="M18 26h34v8H18z" fill="#ff9a2e"/></svg></div></div>
-<a class="seguir" href="https://www.instagram.com/desglosehq/">Sígueme en Instagram y aparta tu cama</a><p class="como">Las camas se llenan en cada actualización, con el usuario de quien me sigue.</p>
+<a class="seguir" href="https://www.instagram.com/desglosehq/">Sígueme en Instagram y aparta tu cama</a><p class="como"><b>Desde hoy, cada seguidor nuevo aparta su cama con su nombre.</b> ¿Ya me seguías? Comenta tu usuario en el video y entras en la primera actualización.<br><span>La lista se actualiza cada noche.</span></p>
 <section class="tablero"><div class="num"><span id="ocup"></span><small>camas ocupadas de 100,000</small></div><div class="barra"><i id="av"></i></div><div class="metas" id="metas"></div></section>
 <div class="buscar"><form id="f"><input id="q" placeholder="Escribe tu usuario" autocomplete="off" autocapitalize="off"><button>Buscar</button></form><div id="res">Busca tu usuario para ver tu camarote.</div></div>
 <div id="cuartos"></div>
@@ -97,9 +97,9 @@ footer{text-align:center;font-size:12px;color:#8fa3d4;padding:20px}
 <script>
 const N=window.NOMBRES||[];
 const TOTAL=100000,POR=8,CUARTOS=TOTAL/POR,TANDA=6,$=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
-const METAS=[[10000,'quemador','🔥 ¡SE ENCIENDE EL QUEMADOR!'],[20000,'helicóptero','🚁 ¡LLEGA EL HELICÓPTERO!'],[50000,'perforamos','🛢️ ¡EMPEZAMOS A PERFORAR!'],[100000,'llena','🎆 ¡PLATAFORMA LLENA!']];
+const METAS=[[10000,'quemador','🔥 ¡SE ENCIENDE EL QUEMADOR!'],[20000,'helicóptero','🚁 ¡LLEGA EL HELICÓPTERO!'],[50000,'perforamos','🛢️ ¡EMPEZAMOS A PERFORAR!'],[100000,'abrimos el camarote 13','🚪 ¡SE ABRE EL CAMAROTE 13!']];
 const VIDEOS=['../a1.webp','../a2.webp','../a3.webp','../a4.webp'];
-function marca(n){$('ocup').textContent=fmt(n);$('av').style.width=(n?Math.max(1.5,n/TOTAL*100):0)+'%';
+function marca(n){setTimeout(()=>{const z=document.querySelector('.trece');if(z){z.classList.toggle('abierta',n>=100000);z.querySelector('h2 span').textContent=n>=100000?'abierto':'cerrado';}},0);$('ocup').textContent=fmt(n);$('av').style.width=(n?Math.max(1.5,n/TOTAL*100):0)+'%';
  $('metas').innerHTML=METAS.map(([m,t],i)=>`<div class="meta${n>=m?' si':''}" data-i="${i}"><b>${fmt(m)}</b>${t}</div>`).join('');}
 function ver(i){const v=$('v'),c=$('cartel');c.classList.remove('ver');document.querySelector('h1').style.opacity=i<0?1:0;
  if(i<0){v.hidden=true;marca(N.length);return;}
@@ -118,15 +118,16 @@ function cuarto(k){const num=k+1;let h='';if(num===13)return `<section class="cu
  return `<section class="cuarto"><h2>Camarote ${fmt(num)} <span>${libres} de ${POR}</span></h2><div class="camas">${h}</div></section>`;}
 function pinta(hasta){let h='';for(;hechos<Math.min(hasta,CUARTOS);hechos++)h+=cuarto(hechos);$('cuartos').insertAdjacentHTML('beforeend',h);}
 $('mas').onclick=()=>pinta(hechos+TANDA);pinta(14);
-$('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim().replace(/^@/,'').toLowerCase();if(!q)return;
+$('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim().replace(/^@/,'').toLowerCase();if(!q){$('res').textContent='Escribe tu usuario primero.';$('q').focus();return;}
  let i=N.findIndex(n=>n.toLowerCase()===q);if(i<0)i=N.findIndex(n=>n.toLowerCase().includes(q));
- if(i<0){$('res').textContent='Todavía no tienes cama. Sígueme y aparta la tuya.';return;}
+ if(i<0){$('res').textContent='Todavía no apareces. Si ya me seguías, comenta tu usuario en el video. Si eres nuevo, apareces en la siguiente actualización.';return;}
  const k=Math.floor(i/POR),num=k<12?k+1:k+2;pinta(num+1);document.querySelectorAll('.tuya').forEach(x=>x.classList.remove('tuya'));
  const el=$('c'+i);el.classList.add('tuya');el.scrollIntoView({behavior:'smooth',block:'center'});$('res').textContent=`${N[i]}: camarote ${num}, cama ${i%POR+1}`;$('q').blur();
  const b=document.createElement('button');b.type='button';b.textContent='🚪 Entrar a mi camarote';b.onclick=()=>entrar(N[i],num,i%POR+1);$('res').appendChild(b);};
 const vivo=new Image();const hora=new Date().getHours(),noche=hora>=19||hora<7;vivo.className='vivo';vivo.alt='';
 vivo.onload=()=>document.querySelector('.hero>img:not(.vivo):not(#v)').after(vivo);vivo.src=noche?'../noche.webp':'../dia.webp';
 let mio=null,archivo=null;
+const puerta13=document.querySelector('.trece');if(puerta13)new IntersectionObserver(([e])=>document.querySelector('.buscar').classList.toggle('quita',e.isIntersecting&&document.activeElement!==$('q')),{rootMargin:'0px 0px -55% 0px'}).observe(puerta13);
 function entrar(n,cuarto,cam){mio={n,cuarto,cam};archivo=null;$('rotulo').textContent=n;$('num').textContent=cuarto;$('donde').textContent=`Camarote ${cuarto} · cama ${cam}`;
  $('tarjeta').hidden=true;$('puerta').hidden=false;$('compartir').textContent='Crear mi tarjeta';$('capa').hidden=false;document.body.style.overflow='hidden';
  $('puerta').classList.remove('abierto');setTimeout(()=>$('puerta').classList.add('abierto'),120);}
