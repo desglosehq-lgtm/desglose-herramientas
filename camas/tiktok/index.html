@@ -93,7 +93,7 @@ footer{text-align:center;font-size:12px;color:#8fa3d4;padding:20px}
 <h3 id="donde"></h3><img id="tarjeta" alt="Tu tarjeta" hidden><button class="accion" id="compartir" type="button">Crear mi tarjeta</button></div>
 <footer><b>d. DESGLOSE</b><br>Historia de ficción. ¿Quieres que quitemos tu nombre? Mándanos mensaje.</footer>
 </main>
-<script src="../nombres.js"></script>
+<script>document.write('<script src="../nombres.js?t='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
 <script>
 const N=window.NOMBRES||[];
 const OCUPADAS=N.filter(Boolean).length;
